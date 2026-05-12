@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Configuration settings for the user's water harvesting system",
+      "type": "object",
+      "properties": {
+        "roofArea": {
+          "type": "number",
+          "description": "Area of the roof in square meters"
+        },
+        "tankCapacity": {
+          "type": "number",
+          "description": "Capacity of the storage tank in liters"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roofArea", "tankCapacity"]
+    },
+    "RainfallEntry": {
+      "title": "Rainfall Entry",
+      "description": "A daily log of rainfall and estimated liters saved",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "rainfallMm": {
+          "type": "number",
+          "description": "Amount of rainfall in millimeters"
+        },
+        "litersSaved": {
+          "type": "number",
+          "description": "Estimated liters of water saved"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["date", "rainfallMm", "litersSaved"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user-specific harvesting configuration"
+    },
+    "users/{userId}/entries/{entryId}": {
+      "schema": "RainfallEntry",
+      "description": "Stores daily rainfall logs for a user"
+    }
+  }
+}

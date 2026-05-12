@@ -1,0 +1,6 @@
+{
+  "name": "Jal-Sanchay Tracker",
+  "description": "A rainwater harvesting efficiency tracker that calculates water savings and impact based on roof area and daily rainfall.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

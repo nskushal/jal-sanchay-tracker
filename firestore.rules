@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Validation for UserProfile
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['roofArea', 'tankCapacity']) &&
+             data.keys().size() >= 2 &&
+             data.roofArea is number &&
+             data.roofArea > 0 &&
+             data.tankCapacity is number &&
+             data.tankCapacity > 0;
+    }
+
+    // Validation for RainfallEntry
+    function isValidRainfallEntry(data) {
+      return data.keys().hasAll(['date', 'rainfallMm', 'litersSaved']) &&
+             data.keys().size() >= 3 &&
+             data.date is string &&
+             data.date.size() <= 64 &&
+             data.rainfallMm is number &&
+             data.rainfallMm >= 0 &&
+             data.litersSaved is number &&
+             data.litersSaved >= 0;
+    }
+
+    // Rules for User Profile
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      
+      // Rules for Rainfall Entries
+      match /entries/{entryId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidRainfallEntry(request.resource.data);
+        allow update: if isOwner(userId) && isValidRainfallEntry(request.resource.data);
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

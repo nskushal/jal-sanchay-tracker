@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vibrant-green: #4ade80;
+  --color-vibrant-magenta: #d946ef;
+  --color-vibrant-cyan: #22d3ee;
+  --color-vibrant-yellow: #facc15;
+  --color-vibrant-orange: #fb923c;
+}
+
+@layer utilities {
+  .bg-mesh-gradient {
+    background-image: 
+      radial-gradient(at 0% 0%, var(--color-vibrant-green) 0px, transparent 50%),
+      radial-gradient(at 50% 0%, white 0px, transparent 50%),
+      radial-gradient(at 100% 0%, var(--color-vibrant-magenta) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, var(--color-vibrant-yellow) 0px, transparent 50%),
+      radial-gradient(at 100% 50%, var(--color-vibrant-cyan) 0px, transparent 50%),
+      radial-gradient(at 50% 100%, var(--color-vibrant-orange) 0px, transparent 50%);
+    background-color: #f8fafc;
+  }
+}
